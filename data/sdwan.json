@@ -1,0 +1,248 @@
+{
+    "general": {
+        "project_name": "CiscoLive",
+        "system_feature_profile": "srv6_with_cat_sdwan",
+        "syslog_server": "10.0.10.104",
+        "ntp_server": "10.0.0.252",
+        "dns_servers1": "10.0.10.22",
+        "dns_servers2": "10.0.10.23",
+        "policy_profile": "Default_Policy_Object_Profile"
+    },
+    "transport": {
+        "512": {
+            "name": "Management",
+            "interface_name": "GigabitEthernet0",
+            "vpn": "512"
+        },
+        "0": {
+            "name": "Transport",
+            "vpn": "0",
+            "bgp_local_as_variable": "{{edge_router_bgp_local_as}}",
+            "wan": [
+                {
+                    "interface_name": "{{vpn0_intfName_INTERNET}}",
+                    "description": "{{vpn0_intfDescription_INTERNET}}",
+                    "shutdown": "{{vpn0_intfShutdown_INTERNET}}",
+                    "ipv4_address_type": "static",
+                    "ipv4_address": "{{vpn0_intf_ipv4_address_INTERNET}}",
+                    "ipv4_subnet_mask": "{{vpn0_intf_ipv4_subnet_mask_INTERNET}}",
+                    "color": "private1",
+                    "color_description": "INTERNET",
+                    "neighbor_address_variable": "{{wan_pe_ipv4_address_vrf_INTERNET}}",
+                    "bgp_remote_as_variable": "{{wan_pe_bgp_as_number_vrf_INTERNET}}"
+                },
+                {
+                    "interface_name": "{{vpn0_intfName_MPLS}}",
+                    "description": "{{vpn0_intfDescription_MPLS}}",
+                    "shutdown": "{{vpn0_intfShutdown_MPLS}}",
+                    "ipv4_address_type": "static",
+                    "ipv4_address": "{{vpn0_intf_ipv4_address_MPLS}}",
+                    "ipv4_subnet_mask": "{{vpn0_intf_ipv4_subnet_mask_MPLS}}",
+                    "color": "mpls",
+                    "color_description": "MPLS",
+                    "neighbor_address_variable": "{{wan_pe_ipv4_address_vrf_MPLS}}",
+                    "bgp_remote_as_variable": "{{wan_pe_bgp_as_number_vrf_MPLS}}"
+                },
+                {
+                    "interface_name": "{{vpn0_intfName_SECURE}}",
+                    "description": "{{vpn0_intfDescription_SECURE}}",
+                    "shutdown": "{{vpn0_intfShutdown_SECURE}}",
+                    "ipv4_address_type": "static",
+                    "ipv4_address": "{{vpn0_intf_ipv4_address_SECURE}}",
+                    "ipv4_subnet_mask": "{{vpn0_intf_ipv4_subnet_mask_SECURE}}",
+                    "color": "private2",
+                    "color_description": "SECURE",
+                    "neighbor_address_variable": "{{wan_pe_ipv4_address_vrf_SECURE}}",
+                    "bgp_remote_as_variable": "{{wan_pe_bgp_as_number_vrf_SECURE}}"
+                }
+            ],
+            "lan": [
+                {
+                    "interface_name": "{{vpn0_LAN_intfName}}",
+                    "description": "{{vpn0_LAN_intfDescription}}",
+                    "shutdown": "{{vpn0_intfShutdown_LAN}}"
+                }
+            ]
+        }
+    },
+    "edge_routers": {
+        "template": {
+            "bgp_local_as": "{{edge_router_bgp_local_as}}",
+            "services_vpn": [
+                {
+                    "name": "Service_VPN_A",
+                    "description": "Service_VPN_A_description",
+                    "configuration_description": "{{Service_VPN_A_Configuration_description}}",
+                    "vpn": "{{Service_VPN_A_vpn}}",
+                    "interface_name": "{{Service_VPN_A_intfName}}",
+                    "rt_import": "{{Service_VPN_A_rt_import}}",
+                    "rt_export": "{{Service_VPN_A_rt_export}}",
+                    "bgp_routing": {
+                        "name": "BGP_TO_SERVICE_VPN_A",
+                        "description": "Service_VPN_A_bgp_description",
+                        "local_as": "{{edge_router_bgp_local_as}}",
+                        "neighbors": [
+                            {
+                                "neighbor_address_variable": "{{Service_VPN_A_bgp_neighbor_address}}",
+                                "remote_as_variable": "{{Service_VPN_A_bgp_remote_as}}",
+                                "description": "{{Service_VPN_A_bgp_neighbor_description}}",
+                                "redistribute": "omp"
+                            }
+                        ]
+                    },
+                    "interfaces": [
+                        {
+                            "name": "Service_VPN_A_int1_name",
+                            "description": "Service_VPN_A_int1_description",
+                            "interface_name": "{{Service_VPN_A_int1_interface_name}}",
+                            "shutdown": "{{Service_VPN_A_int1_shutdown}}",
+                            "int_description": "{{Service_VPN_A_int1_int_description}}",
+                            "ipv4_address_type": "static",
+                            "ipv4_address": "{{Service_VPN_A_int1_ipv4_address}}",
+                            "ipv4_subnet_mask": "{{Service_VPN_A_int1_ipv4_subnet_mask}}",
+                            "ipv4_dhcp_helper": "{{Service_VPN_A_int1_ipv4_dhcp_helper}}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Service_VPN_B",
+                    "description": "Service_VPN_B_description",
+                    "configuration_description": "{{Service_VPN_B_Configuration_description}}",
+                    "vpn": "{{Service_VPN_B_vpn}}",
+                    "interface_name": "{{Service_VPN_B_intfName}}",
+                    "rt_import": "{{Service_VPN_B_rt_import}}",
+                    "rt_export": "{{Service_VPN_B_rt_export}}",
+                    "bgp_routing": {
+                        "name": "BGP_TO_SERVICE_VPN_B",
+                        "description": "Service_VPN_B_bgp_description",
+                        "local_as": "{{edge_router_bgp_local_as}}",
+                        "neighbors": [
+                            {
+                                "neighbor_address_variable": "{{Service_VPN_B_bgp_neighbor_address}}",
+                                "remote_as_variable": "{{Service_VPN_B_bgp_remote_as}}",
+                                "description": "{{Service_VPN_B_bgp_neighbor_description}}",
+                                "redistribute": "omp,connected"
+                            }
+                        ]
+                    },
+                    "interfaces": [
+                        {
+                            "name": "Service_VPN_B_int1_name",
+                            "description": "Service_VPN_B_int1_description",
+                            "interface_name": "{{Service_VPN_B_int1_interface_name}}",
+                            "shutdown": "{{Service_VPN_B_int1_shutdown}}",
+                            "int_description": "{{Service_VPN_B_int1_int_description}}",
+                            "ipv4_address_type": "static",
+                            "ipv4_address": "{{Service_VPN_B_int1_ipv4_address}}",
+                            "ipv4_subnet_mask": "{{Service_VPN_B_int1_ipv4_subnet_mask}}",
+                            "ipv4_dhcp_helper": "{{Service_VPN_B_int1_ipv4_dhcp_helper}}"
+                        },
+                        {
+                            "name": "Service_VPN_B_int2_name",
+                            "description": "Service_VPN_B_int2_description",
+                            "interface_name": "{{Service_VPN_B_int2_interface_name}}",
+                            "shutdown": "{{Service_VPN_B_int2_shutdown}}",
+                            "int_description": "{{Service_VPN_B_int2_int_description}}",
+                            "ipv4_address_type": "static",
+                            "ipv4_address": "{{Service_VPN_B_int2_ipv4_address}}",
+                            "ipv4_subnet_mask": "{{Service_VPN_B_int2_ipv4_subnet_mask}}",
+                            "ipv4_dhcp_helper": "{{Service_VPN_B_int2_ipv4_dhcp_helper}}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Service_VPN_C",
+                    "description": "Service_VPN_C_description",
+                    "configuration_description": "{{Service_VPN_C_Configuration_description}}",
+                    "vpn": "{{Service_VPN_C_vpn}}",
+                    "interface_name": "{{Service_VPN_C_intfName}}",
+                    "rt_import": "{{Service_VPN_C_rt_import}}",
+                    "rt_export": "{{Service_VPN_C_rt_export}}",
+                    "bgp_routing": {
+                        "name": "BGP_TO_SERVICE_VPN_C",
+                        "description": "Service_VPN_C_bgp_description",
+                        "local_as": "{{edge_router_bgp_local_as}}",
+                        "neighbors": [
+                            {
+                                "neighbor_address_variable": "{{Service_VPN_C_bgp_neighbor_address}}",
+                                "remote_as_variable": "{{Service_VPN_C_bgp_remote_as}}",
+                                "description": "{{Service_VPN_C_bgp_neighbor_description}}",
+                                "redistribute": "omp,connected"
+                            }
+                        ]
+                    },
+                    "interfaces": [
+                        {
+                            "name": "Service_VPN_C_int1_name",
+                            "description": "Service_VPN_C_int1_description",
+                            "interface_name": "{{Service_VPN_C_int1_interface_name}}",
+                            "int_description": "{{Service_VPN_C_int1_int_description}}",
+                            "shutdown": "{{Service_VPN_C_int1_shutdown}}",
+                            "ipv4_address_type": "static",
+                            "ipv4_address": "{{Service_VPN_C_int1_ipv4_address}}",
+                            "ipv4_subnet_mask": "{{Service_VPN_C_int1_ipv4_subnet_mask}}",
+                            "ipv4_dhcp_helper": "{{Service_VPN_C_int1_ipv4_dhcp_helper}}"
+                        },
+                        {
+                            "name": "Service_VPN_C_int2_name",
+                            "description": "Service_VPN_C_int2_description",
+                            "interface_name": "{{Service_VPN_C_int2_interface_name}}",
+                            "int_description": "{{Service_VPN_C_int2_int_description}}",
+                            "shutdown": "{{Service_VPN_C_int2_shutdown}}",
+                            "ipv4_address_type": "static",
+                            "ipv4_address": "{{Service_VPN_C_int2_ipv4_address}}",
+                            "ipv4_subnet_mask": "{{Service_VPN_C_int2_ipv4_subnet_mask}}",
+                            "ipv4_dhcp_helper": "{{Service_VPN_C_int2_ipv4_dhcp_helper}}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Service_VPN_D",
+                    "description": "Service_VPN_D_description",
+                    "configuration_description": "{{Service_VPN_D_Configuration_description}}",
+                    "vpn": "{{Service_VPN_D_vpn}}",
+                    "interface_name": "Service_VPN_D_intfName",
+                    "rt_import": "{{Service_VPN_D_rt_import}}",
+                    "rt_export": "{{Service_VPN_D_rt_export}}",
+                    "bgp_routing": {
+                        "name": "BGP_TO_SERVICE_VPN_D",
+                        "description": "Service_VPN_D_bgp_description",
+                        "local_as": "{{edge_router_bgp_local_as}}",
+                        "neighbors": [
+                            {
+                                "neighbor_address_variable": "{{Service_VPN_D_bgp_neighbor_address}}",
+                                "remote_as_variable": "{{Service_VPN_D_bgp_remote_as}}",
+                                "description": "{{Service_VPN_D_bgp_neighbor_description}}",
+                                "redistribute": "omp,connected"
+                            }
+                        ]
+                    },
+                    "interfaces": [
+                        {
+                            "name": "Service_VPN_D_int1_name",
+                            "description": "Service_VPN_D_int1_description",
+                            "interface_name": "{{Service_VPN_D_int1_interface_name}}",
+                            "shutdown": "{{Service_VPN_D_int1_shutdown}}",
+                            "int_description": "{{Service_VPN_D_int1_int_description}}",
+                            "ipv4_address_type": "static",
+                            "ipv4_address": "{{Service_VPN_D_int1_ipv4_address}}",
+                            "ipv4_subnet_mask": "{{Service_VPN_D_int1_ipv4_subnet_mask}}",
+                            "ipv4_dhcp_helper": "{{Service_VPN_D_int1_ipv4_dhcp_helper}}"
+                        },
+                        {
+                            "name": "Service_VPN_D_int2_name",
+                            "description": "Service_VPN_D_int2_description",
+                            "interface_name": "{{Service_VPN_D_int2_interface_name}}",
+                            "shutdown": "{{Service_VPN_D_int2_shutdown}}",
+                            "int_description": "{{Service_VPN_D_int2_int_description}}",
+                            "ipv4_address_type": "static",
+                            "ipv4_address": "{{Service_VPN_D_int2_ipv4_address}}",
+                            "ipv4_subnet_mask": "{{Service_VPN_D_int2_ipv4_subnet_mask}}",
+                            "ipv4_dhcp_helper": "{{Service_VPN_D_int2_ipv4_dhcp_helper}}"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,31 @@
+hostname PCE01
+grpc
+ vrf MGMT
+ port 57344
+ no-tls
+ exit
+!
+vrf MGMT
+ address-family ipv4 unicast
+ !
+!
+interface MgmtEth0/RP0/CPU0/0
+ vrf MGMT
+ ipv4 address 10.0.17.112 255.255.255.0
+ no shutdown
+!
+router static
+ vrf MGMT
+  address-family ipv4 unicast
+   0.0.0.0/0 10.0.17.1
+  !
+ !
+!  
+
+ssh server v2
+ssh server vrf MGMT    
+username admin
+group root-lr
+group cisco-support
+secret C!sco123    
+end 

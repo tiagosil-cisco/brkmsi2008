@@ -1,0 +1,35 @@
+{
+    "name": "MPLS_BRONZE_ABF_SERVICES",
+    "abf_policies": [
+        {
+            "name": "video_conferencing",
+            "dscp": "ef",
+            "vrf": "MPLS_GOLD"
+        },
+        {
+            "name": "erp_sap",
+            "dscp": "af31",
+            "vrf": "MPLS_BRONZE"
+        },
+        {
+            "name": "backup_replication",
+            "dscp": "cs1",
+            "vrf": "MPLS_SILVER"
+        },
+        {
+            "name": "trading_market_data",
+            "dscp": "ef",
+            "vrf": "MPLS_SECURE"
+        },
+        {
+            "name": "scada_plc_comms",
+            "dscp": "cs6",
+            "vrf": "MPLS_SECURE"
+        },
+        {
+            "name": "guest",
+            "dscp": "default",
+            "vrf": "MPLS_BRONZE"
+        }
+    ]
+}

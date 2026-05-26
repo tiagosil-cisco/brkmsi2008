@@ -1,0 +1,22 @@
+{
+    "project_info": {
+        "name": "BRKMSI-2008 - SRv6 Proof of Concept",
+        "description": "Proof of Concept for SRv6 features and capabilities",
+        "author": "Tiago Lugarini Silva and Nigel Gocan",
+        "author_email": "tiagosil@cisco.com",
+        "jumpbox": "Maple/Services/maple-jumpbox01"
+    },
+    "network_info": {
+        "view": "MAPLE-LAB",
+        "ipv4parent": "10.201.0.0/16",
+        "ipv4_p2p_block_name": "CLUS2026-P2P-IPv4",
+        "ipv4_p2p_block": "10.201.52.0/24",
+        "ipv4_loopback_block_name": "CLUS2026-LOOPBACK-IPv4",
+        "ipv4_loopback_block": "10.201.53.0/24",
+        "ipv6parent": "FC00::/6",
+        "ipv6_p2p_block_name": "CLUS2026-P2P-IPv6",
+        "ipv6_p2p_block": "FCAA:AA00::/64",
+        "ipv6_loopback_block_name": "CLUS2026-LOOPBACK-IPv6",
+        "ipv6_loopback_block": "FCAA:AB00::/64"
+    }
+}

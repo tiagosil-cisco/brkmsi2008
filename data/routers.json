@@ -1,0 +1,87 @@
+[
+	{
+		"name": "R1",
+		"host": "10.0.17.101:57344",
+		"ios_type": "iosxr",
+		"role": "PE"
+	},
+	{
+		"name": "R2",
+		"host": "10.0.17.102:57344",
+		"ios_type": "iosxr",
+		"role": "PE"
+	},
+	{
+		"name": "R3",
+		"host": "10.0.17.103:57344",
+		"ios_type": "iosxr",
+		"role": "P"
+	},
+	{
+		"name": "R4",
+		"host": "10.0.17.104:57344",
+		"ios_type": "iosxr",
+		"role": "P"
+	},
+	{
+		"name": "R5",
+		"host": "10.0.17.105:57344",
+		"ios_type": "iosxr",
+		"role": "P"
+	},
+	{
+		"name": "R6",
+		"host": "10.0.17.106:57344",
+		"ios_type": "iosxr",
+		"role": "P"
+	},
+	{
+		"name": "R7",
+		"host": "10.0.17.107:57344",
+		"ios_type": "iosxr",
+		"role": "PE"
+	},
+	{
+		"name": "R8",
+		"host": "10.0.17.108:57344",
+		"ios_type": "iosxr",
+		"role": "PE"
+	},
+	{
+		"name": "R9",
+		"host": "10.0.17.109:57344",
+		"ios_type": "iosxr",
+		"role": "PE"
+	},
+	{
+		"name": "R10",
+		"host": "10.0.17.110:57344",
+		"ios_type": "iosxr",
+		"role": "PE"
+	},
+	{
+		"name": "R14",
+		"host": "10.0.17.114:830",
+		"ios_type": "iosxe",
+		"role": "PE"
+	},
+	{
+		"name": "R15",
+		"host": "10.0.17.115:830",
+		"ios_type": "iosxe",
+		"role": "PE"
+	},
+	{
+		"name": "RR01",
+		"host": "10.0.17.111:57344",
+		"ios_type": "iosxr",
+		"role": "RR"
+	},
+	{
+		"name": "PCE01",
+		"host": "10.0.17.112:57344",
+		"ios_type": "iosxr",
+		"role": "PCE"
+	}
+
+]

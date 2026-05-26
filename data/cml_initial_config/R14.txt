@@ -1,0 +1,21 @@
+hostname R14
+!
+!
+netconf-yang
+vrf definition MGMT
+ !
+ address-family ipv4
+ exit-address-family
+
+ ip domain name maple.ciscolabs.com
+
+ interface GigabitEthernet1
+ vrf forwarding MGMT
+ ip address 10.0.17.114 255.255.255.0
+ no shutdown
+
+ ip route vrf MGMT 0.0.0.0 0.0.0.0 10.0.17.1
+ username admin privilege 15 secret C!sco123
+
+ line vty 0 4
+ login local

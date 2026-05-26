@@ -1,0 +1,901 @@
+{
+  "general": {
+    "isis": {
+      "isis_process_id": "CORE",
+      "affinity_maps": [
+        {
+          "affinity_name": "INSECURE",
+          "bit_position": 10
+        }
+      ]
+    },
+    "flex_algos": [
+      {
+        "number": 134,
+        "priority": 10,
+        "metric_type": "delay",
+        "advertise_definition": true,
+        "auto_cost_reference_bandwidth": 1000000000,
+        "affinity_exclude_any": ""
+      },
+      {
+        "number": 132,
+        "priority": 10,
+        "metric_type": "delay",
+        "advertise_definition": true,
+        "auto_cost_reference_bandwidth": 1000000000,
+        "affinity_exclude_any": "INSECURE"
+      }
+    ]
+  },
+  "router": {
+    "PCE01": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "PCE",
+        "ipv4_loopback": "10.201.53.12/32",
+        "ipv6_loopback": "FCAA:AB00::12/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0012.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:12::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:12::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:12::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R1": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "PE",
+        "ipv4_loopback": "10.201.53.1/32",
+        "ipv6_loopback": "FCAA:AB00::1/128"
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:1::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:1::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:1::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0001.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/1",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/8",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/2",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      }
+    },
+    "R10": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "PE",
+        "ipv4_loopback": "10.201.53.10/32",
+        "ipv6_loopback": "FCAA:AB00::10/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0010.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/1",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/8",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:10::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:10::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:10::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R14": {
+      "general": {
+        "ios_type": "iosxe",
+        "role": "PE",
+        "ipv4_loopback": "10.201.53.14/32",
+        "ipv6_loopback": "FCAA:AB00::14/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0014.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet2",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet3",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:14::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:14::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:14::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R15": {
+      "general": {
+        "ios_type": "iosxe",
+        "role": "PE",
+        "ipv4_loopback": "10.201.53.15/32",
+        "ipv6_loopback": "FCAA:AB00::15/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0015.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet2",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet3",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:15::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:15::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:15::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R2": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "PE",
+        "ipv4_loopback": "10.201.53.2/32",
+        "ipv6_loopback": "FCAA:AB00::2/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0002.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/1",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/8",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:2::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:2::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:2::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R3": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "P",
+        "ipv4_loopback": "10.201.53.3/32",
+        "ipv6_loopback": "FCAA:AB00::3/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0003.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/1",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/2",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/3",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/4",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/5",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/8",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:3::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:3::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:3::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R4": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "P",
+        "ipv4_loopback": "10.201.53.4/32",
+        "ipv6_loopback": "FCAA:AB00::4/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0004.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/1",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/3",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/4",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/5",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/6",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/8",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:4::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:4::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:4::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R5": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "P",
+        "ipv4_loopback": "10.201.53.5/32",
+        "ipv6_loopback": "FCAA:AB00::5/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0005.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/1",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/2",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/3",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/4",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/5",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/8",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:5::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:5::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:5::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R6": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "P",
+        "ipv4_loopback": "10.201.53.6/32",
+        "ipv6_loopback": "FCAA:AB00::6/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0006.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/1",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/3",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/4",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/5",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/6",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/8",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:6::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:6::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:6::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R7": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "PE",
+        "ipv4_loopback": "10.201.53.7/32",
+        "ipv6_loopback": "FCAA:AB00::7/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0007.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/1",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/8",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/2",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:7::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:7::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:7::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R8": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "PE",
+        "ipv4_loopback": "10.201.53.8/32",
+        "ipv6_loopback": "FCAA:AB00::8/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0008.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/1",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/8",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:8::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:8::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:8::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "R9": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "PE",
+        "ipv4_loopback": "10.201.53.9/32",
+        "ipv6_loopback": "FCAA:AB00::9/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0009.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/1",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          },
+          {
+            "interface": "GigabitEthernet0/0/0/8",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:9::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:9::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:9::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    },
+    "RR01": {
+      "general": {
+        "ios_type": "iosxr",
+        "role": "RR",
+        "ipv4_loopback": "10.201.53.11/32",
+        "ipv6_loopback": "FCAA:AB00::11/128"
+      },
+      "isis": {
+        "net": "49.0001.0000.0001.0011.00",
+        "interfaces": [
+          {
+            "interface": "GigabitEthernet0/0/0/0",
+            "ipv4_metric": 200,
+            "ipv6_metric": 400,
+            "affinity_flex_algos": "",
+            "te_metric_flex_algo": 100
+          }
+        ]
+      },
+      "srv6": {
+        "locators": {
+          "IGP_DEFAULT": {
+            "prefix": "fcbb:bb07:11::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 0
+          },
+          "GOLD": {
+            "prefix": "fcbb:bb09:11::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 134
+          },
+          "SECURE": {
+            "prefix": "fcbb:bb10:11::",
+            "prefix_length": 48,
+            "micro_segment_behavior": "unode-psp-usd",
+            "algorithm": 132
+          }
+        }
+      }
+    }
+  }
+}
