@@ -19,3 +19,13 @@ module "srv6" {
   source                    = "./modules/300_srv6"
   isis_process_id_by_device = module.isis.iosxr_isis_process_id_by_device
 }
+
+module "bgp" {
+  depends_on = [module.srv6]
+  source     = "./modules/400_bgp"
+}
+
+module "vrfs" {
+  depends_on = [module.bgp]
+  source     = "./modules/500_vrfs"
+}

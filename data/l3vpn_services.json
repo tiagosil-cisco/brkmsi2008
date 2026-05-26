@@ -1,7 +1,7 @@
 {
     "vrfs": [
         {
-            "vrf": "MPLS_BRONZE",
+            "vrf": "MPLS",
             "rt_asn2_index": 301,
             "nodes": [
                 {
@@ -9,8 +9,7 @@
                     "route-targets": [
                         "65300:301"
                     ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_BRONZE",
+                    "srv6_locator": "IGP_DEFAULT",
                     "redistribute_connected": true,
                     "redistribute_static": true,
                     "links": [
@@ -42,8 +41,7 @@
                     "route-targets": [
                         "65300:301"
                     ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_BRONZE",
+                    "srv6_locator": "IGP_DEFAULT",
                     "redistribute_connected": true,
                     "redistribute_static": true,
                     "links": [
@@ -75,8 +73,7 @@
                     "route-targets": [
                         "65300:301"
                     ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_BRONZE",
+                    "srv6_locator": "IGP_DEFAULT",
                     "redistribute_connected": true,
                     "redistribute_static": true,
                     "links": [
@@ -106,78 +103,6 @@
             ]
         },
         {
-            "vrf": "MPLS_SILVER",
-            "rt_asn2_index": 302,
-            "nodes": [
-                {
-                    "router": "R1",
-                    "route-targets": [
-                        "65300:302"
-                    ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_SILVER",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_SILVER_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1002",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        }
-                    ]
-                },
-                {
-                    "router": "R7",
-                    "route-targets": [
-                        "65300:302"
-                    ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_SILVER",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_SILVER_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1002",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        }
-                    ]
-                },
-                {
-                    "router": "R9",
-                    "route-targets": [
-                        "65300:302"
-                    ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_SILVER",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_SILVER_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1002",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        }
-                    ]
-                }
-            ]
-        },
-        {
             "vrf": "MPLS_GOLD",
             "rt_asn2_index": 303,
             "nodes": [
@@ -186,8 +111,7 @@
                     "route-targets": [
                         "65300:303"
                     ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_GOLD",
+                    "srv6_locator": "GOLD",
                     "redistribute_connected": true,
                     "redistribute_static": true,
                     "links": [
@@ -208,8 +132,7 @@
                     "route-targets": [
                         "65300:303"
                     ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_GOLD",
+                    "srv6_locator": "GOLD",
                     "redistribute_connected": true,
                     "redistribute_static": true,
                     "links": [
@@ -230,8 +153,7 @@
                     "route-targets": [
                         "65300:303"
                     ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_GOLD",
+                    "srv6_locator": "GOLD",
                     "redistribute_connected": true,
                     "redistribute_static": true,
                     "links": [
@@ -250,16 +172,15 @@
             ]
         },
         {
-            "vrf": "MPLS_SECURE",
+            "vrf": "SECURE",
             "rt_asn2_index": 304,
             "nodes": [
                 {
-                    "router": "R1",
+                    "router": "R14",
                     "route-targets": [
                         "65300:304"
                     ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_SECURE",
+                    "srv6_locator": "SECURE",
                     "redistribute_connected": true,
                     "redistribute_static": true,
                     "links": [
@@ -276,12 +197,11 @@
                     ]
                 },
                 {
-                    "router": "R7",
+                    "router": "R15",
                     "route-targets": [
                         "65300:304"
                     ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_SECURE",
+                    "srv6_locator": "SECURE",
                     "redistribute_connected": true,
                     "redistribute_static": true,
                     "links": [
@@ -302,8 +222,7 @@
                     "route-targets": [
                         "65300:304"
                     ],
-                    "bgp_as": 65300,
-                    "srv6_locator": "MPLS_SECURE",
+                    "srv6_locator": "SECURE",
                     "redistribute_connected": true,
                     "redistribute_static": true,
                     "links": [

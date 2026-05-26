@@ -1,0 +1,88 @@
+resource "iosxr_router_bgp_neighbor_group" "pe_to_rr_group" {
+  delete_mode   = "attributes"
+  for_each      = local.routers_pe_xr
+  device        = each.key
+  as_number     = local.backbone.general.bgp.as_number
+  name          = "PE_TO_RR_GROUP"
+  remote_as     = local.backbone.general.bgp.as_number
+  update_source = "Loopback0"
+  address_family = [
+    {
+      af_name       = "vpnv4-unicast"
+      next_hop_self = true
+    },
+    {
+      af_name       = "vpnv6-unicast"
+      next_hop_self = true
+    }
+  ]
+}
+
+resource "iosxr_router_bgp_neighbor_group" "rr_to_pe_group" {
+  delete_mode   = "attributes"
+  for_each      = local.routers_rr_xr
+  device        = each.key
+  as_number     = local.backbone.general.bgp.as_number
+  name          = "RR_TO_PE_GROUP"
+  remote_as     = local.backbone.general.bgp.as_number
+  update_source = "Loopback0"
+  address_family = [
+    {
+      af_name                = "vpnv4-unicast"
+      route_reflector_client = true
+    },
+    {
+      af_name                = "vpnv6-unicast"
+      route_reflector_client = true
+    }
+  ]
+}
+
+resource "iosxr_router_bgp" "pe_to_rr" {
+  delete_mode = "attributes"
+  for_each    = local.routers_pe_xr
+  device      = each.key
+  as_number   = local.backbone.general.bgp.as_number
+  neighbors = [
+    for rr_name, rr_data in local.routers_rr_xr : {
+      address            = cidrhost(rr_data.general.ipv6_loopback, 0)
+      use_neighbor_group = iosxr_router_bgp_neighbor_group.pe_to_rr_group[each.key].name
+
+    }
+  ]
+}
+
+resource "iosxr_router_bgp" "rr_to_pe" {
+  delete_mode = "attributes"
+  for_each    = local.routers_rr_xr
+  device      = each.key
+  as_number   = local.backbone.general.bgp.as_number
+  neighbors = [
+    for pe_name, pe_data in local.routers_pe_xr : {
+      address            = cidrhost(pe_data.general.ipv6_loopback, 0)
+      use_neighbor_group = iosxr_router_bgp_neighbor_group.rr_to_pe_group[each.key].name
+    }
+  ]
+}
+
+
+resource "iosxe_bgp_neighbor" "pe_to_rr" {
+  for_each = {
+    for pair in flatten([
+      for pe_name, pe_data in local.routers_pe_xe : [
+        for rr_name, rr_data in local.routers_rr_xr : {
+          key     = "${pe_name}-${rr_name}"
+          pe_name = pe_name
+          rr_data = rr_data
+        }
+      ]
+    ]) : pair.key => pair
+  }
+
+  device                           = each.value.pe_name
+  asn                              = local.backbone.general.bgp.as_number
+  ip                               = cidrhost(each.value.rr_data.general.ipv6_loopback, 0)
+  remote_as                        = local.backbone.general.bgp.as_number
+  log_neighbor_changes             = true
+  update_source_interface_loopback = 0
+}

@@ -26,7 +26,10 @@
         "auto_cost_reference_bandwidth": 1000000000,
         "affinity_exclude_any": "INSECURE"
       }
-    ]
+    ],
+    "bgp": {
+      "as_number": 65000
+    }
   },
   "router": {
     "PCE01": {
