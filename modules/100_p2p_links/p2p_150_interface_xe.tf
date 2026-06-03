@@ -1,3 +1,13 @@
+# =============================================================================
+# Module: p2p_links — IOS-XE Ethernet Interfaces
+# =============================================================================
+# Mirror of p2p_100_interface_xr.tf for IOS-XE devices.
+# XE uses ipv4_address_mask (dotted-decimal) instead of ipv4_netmask, and
+# IPv6 addresses are expressed as a combined prefix string rather than
+# separate address + prefix_length fields.
+# =============================================================================
+
+# Side-A XE interfaces — iterated over links where side_a is an XE device
 resource "iosxe_interface_ethernet" "int_xe_side_a" {
   for_each = {
     for link_id, link in local.backbone_links : link_id => link
@@ -22,6 +32,7 @@ resource "iosxe_interface_ethernet" "int_xe_side_a" {
   ]
 }
 
+# Side-B XE interfaces — iterated over links where side_b is an XE device
 resource "iosxe_interface_ethernet" "int_xe_side_b" {
   for_each = {
     for link_id, link in local.backbone_links : link_id => link

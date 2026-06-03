@@ -1,4 +1,5 @@
 
+# Outputs are disabled — uncomment if consuming modules need IPAM subnet details.
 /*
 output "p2p_links" {
   description = "P2P link allocations derived from backbone_links.json with IPv4/IPv6 subnets and endpoint addresses"

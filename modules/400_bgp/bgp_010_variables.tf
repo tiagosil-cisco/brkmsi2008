@@ -1,4 +1,13 @@
 
+# =============================================================================
+# Module: bgp — Local Variables
+# =============================================================================
+# Builds role-based device maps used to target the right routers for each
+# BGP resource. Roles are defined per-router in backbone.json (general.role).
+#   routers_pe_xr/xe — Provider Edge routers that peer with the RR
+#   routers_rr_xr    — Route Reflectors that reflect VPNv4/v6 to PEs
+# ASN and other global BGP settings come from backbone.json general.bgp.
+# =============================================================================
 
 locals {
   routers        = jsondecode(file("${path.module}/../../data/routers.json"))

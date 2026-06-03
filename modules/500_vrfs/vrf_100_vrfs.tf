@@ -1,3 +1,13 @@
+# =============================================================================
+# Module: vrfs — VRF Creation
+# =============================================================================
+# Creates L3VPN VRF instances on PE routers with import/export route targets
+# derived from l3vpn_services.json (bgp_as:rt_asn2_index format).
+# Both XR and XE PE routers are handled; XR uses a two-byte AS format
+# resource while XE uses a string value format.
+# =============================================================================
+
+# XR VRF — one instance per (VRF, XR PE) pair from l3vpn_services.json
 resource "iosxr_vrf" "vrfs" {
   delete_mode  = "attributes"
   for_each     = local.service_nodes_pe_xr_by_key
@@ -21,6 +31,7 @@ resource "iosxr_vrf" "vrfs" {
   ]
 }
 
+# XE VRF — one instance per (VRF, XE PE) pair; rd_auto lets the device assign the RD
 resource "iosxe_vrf" "vrfs" {
   for_each = local.service_nodes_pe_xe_by_key
   device   = each.value.router

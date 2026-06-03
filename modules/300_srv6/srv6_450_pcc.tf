@@ -1,3 +1,12 @@
+# =============================================================================
+# Module: srv6 — Path Computation Client (PCC) on PE Routers
+# =============================================================================
+# Configures each XR PE router to connect to all PCE routers discovered in
+# iosxr_pce.pce. The PCE IPv6 addresses are referenced directly from the PCE
+# resource to guarantee creation order without explicit depends_on.
+# =============================================================================
+
+# PCC config on every XR PE — dynamically points at all configured PCEs
 resource "iosxr_segment_routing_te" "pcc" {
 
   delete_mode = "attributes"

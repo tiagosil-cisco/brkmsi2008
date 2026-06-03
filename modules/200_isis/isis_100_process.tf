@@ -1,4 +1,15 @@
 
+# =============================================================================
+# Module: isis — IS-IS Process
+# =============================================================================
+# Creates the IS-IS routing process on every backbone router.
+# Level-2-only is used across the backbone — no Level-1 adjacencies.
+# Affinity maps are loaded from backbone.json to support flex-algo color bits
+# (configured in the srv6 module).
+# delete_mode = "all" removes the entire IS-IS process block on destroy.
+# =============================================================================
+
+# IOS-XR IS-IS process — one instance per XR backbone router
 resource "iosxr_router_isis" "process" {
   delete_mode = "all"
   for_each    = local.backbone_routers_xr
@@ -21,6 +32,7 @@ resource "iosxr_router_isis" "process" {
 }
 
 
+# IOS-XE IS-IS process — metric_style_wide required for SR-MPLS/SRv6 compatibility
 resource "iosxe_isis" "process" {
   for_each = local.backbone_routers_xe
   device   = each.key

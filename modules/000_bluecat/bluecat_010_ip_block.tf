@@ -1,3 +1,11 @@
+# =============================================================================
+# Module: bluecat — IP Supernet Blocks
+# =============================================================================
+# Creates the IPv4 and IPv6 parent blocks in BlueCat under which all
+# per-link /30 (IPv4) and /127 (IPv6) networks are allocated.
+# =============================================================================
+
+# IPv4 P2P supernet (e.g. 10.201.52.0/24) — parent for all P2P /30 subnets
 resource "bluecat_ipv4block" "p2p_supernet" {
   configuration = local.network_info.view
   name          = local.network_info.ipv4_p2p_block_name
@@ -7,6 +15,7 @@ resource "bluecat_ipv4block" "p2p_supernet" {
   ip_version    = "ipv4"
 }
 
+# IPv6 P2P supernet (e.g. FCAA:AA00::/64) — parent for all P2P /127 subnets
 resource "bluecat_ipv6block" "p2p_supernet" {
   configuration = local.network_info.view
   name          = local.network_info.ipv6_p2p_block_name

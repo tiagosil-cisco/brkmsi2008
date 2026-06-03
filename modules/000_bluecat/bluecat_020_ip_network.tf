@@ -1,4 +1,12 @@
 
+# =============================================================================
+# Module: bluecat — Per-Link IP Networks
+# =============================================================================
+# Creates one IPv4 /30 and one IPv6 /127 BlueCat network per backbone link.
+# Networks are named "p2p-<link-id>" and nested under the supernet blocks.
+# =============================================================================
+
+# One /30 IPv4 network per backbone link
 resource "bluecat_ipv4network" "p2p_links" {
   for_each = local.backbone_links
 
@@ -10,6 +18,7 @@ resource "bluecat_ipv4network" "p2p_links" {
 }
 
 
+# One /127 IPv6 network per backbone link
 resource "bluecat_ipv6network" "p2p_links" {
   for_each = local.backbone_links
 

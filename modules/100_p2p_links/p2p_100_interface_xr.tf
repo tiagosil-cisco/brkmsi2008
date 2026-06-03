@@ -1,3 +1,14 @@
+# =============================================================================
+# Module: p2p_links — IOS-XR Ethernet Interfaces
+# =============================================================================
+# Creates one interface resource per backbone link endpoint where the router
+# is IOS-XR. Side A gets host index .1, side B gets .2 from the /30 IPv4
+# prefix; IPv6 uses index 0 and 1 from the /127.
+# delete_mode = "attributes" removes only the managed attributes on destroy,
+# leaving the physical interface intact.
+# =============================================================================
+
+# Side-A XR interfaces — iterated over links where side_a is an XR device
 resource "iosxr_interface_ethernet" "int_xr_side_a" {
   delete_mode = "attributes"
   for_each = {
@@ -25,6 +36,7 @@ resource "iosxr_interface_ethernet" "int_xr_side_a" {
   ]
 }
 
+# Side-B XR interfaces — iterated over links where side_b is an XR device
 resource "iosxr_interface_ethernet" "int_xr_side_b" {
   delete_mode = "attributes"
   for_each = {
