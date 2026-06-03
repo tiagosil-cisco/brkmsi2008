@@ -1,8 +1,7 @@
 # BRKMSI-2008 — SRv6 Proof of Concept
 
 **Authors:** Tiago Lugarini Silva & Nigel Gocan  
-**Contact:** tiagosil@cisco.com  
-**Jump box:** Maple/Services/maple-jumpbox01
+**Contact:** tiagosil@cisco.com / ngocan@cisco.com
 
 This Terraform project automates the full provisioning of a multi-vendor backbone network for the CiscoLive BRKMSI-2008 SRv6 demonstration lab. It configures loopbacks, point-to-point links, IS-IS routing, SRv6 locators, flex-algo, PCE/PCC, iBGP, and L3VPN VRFs across a mix of IOS-XR and IOS-XE routers.
 

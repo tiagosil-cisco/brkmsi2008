@@ -1,244 +1,280 @@
 {
-    "vrfs": [
+  "vrfs": [
+    {
+      "vrf": "MPLS",
+      "rt_asn2_index": 301,
+      "ipv4_pe_ce_block_name": "MPLS_PE_CE_IPV4",
+      "ipv4_pe_ce_block": "10.203.0.0/24",
+      "ipv4_pe_loopback_block_name": "MPLS_PE_LOOPBACK_IPV4",
+      "ipv4_pe_loopback_block": "10.204.0.0/24",
+      "nodes": [
         {
-            "vrf": "MPLS",
-            "rt_asn2_index": 301,
-            "nodes": [
-                {
-                    "router": "R1",
-                    "route-targets": [
-                        "65300:301"
-                    ],
-                    "srv6_locator": "IGP_DEFAULT",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_DEFAULT_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1001",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        },
-                        {
-                            "name": "CL-R1-LINUX01-ens33",
-                            "interface_type": "TenGigE",
-                            "interface_id": "0/0/0/24",
-                            "subinterface_id": 3006,
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        }
-                    ]
-                },
-                {
-                    "router": "R7",
-                    "route-targets": [
-                        "65300:301"
-                    ],
-                    "srv6_locator": "IGP_DEFAULT",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_DEFAULT_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1001",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        },
-                        {
-                            "name": "CL-R7-LINUX01-ens33",
-                            "interface_type": "TenGigE",
-                            "interface_id": "0/0/0/24",
-                            "subinterface_id": 3007,
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65025
-                        }
-                    ]
-                },
-                {
-                    "router": "R9",
-                    "route-targets": [
-                        "65300:301"
-                    ],
-                    "srv6_locator": "IGP_DEFAULT",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_DEFAULT_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1001",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        },
-                        {
-                            "name": "OTT-CORE01-VLAN510",
-                            "interface_type": "TenGigE",
-                            "interface_id": "0/0/0/22",
-                            "subinterface_id": 515,
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65001
-                        }
-                    ]
-                }
-            ]
+          "router": "R1",
+          "route-targets": [
+            "65300:301"
+          ],
+          "srv6_locator": "IGP_DEFAULT",
+          "redistribute_connected": true,
+          "redistribute_static": true,
+          "links": [
+            {
+              "name": "VRF_DEFAULT_loopback",
+              "interface_type": "Loopback",
+              "interface_id": "1001",
+              "ipv4_subnet": "10.204.0.0/32",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362
+            },
+            {
+              "name": "SDWAN_Toronto",
+              "interface_type": "GigabitEthernet",
+              "interface_id": "0/0/0/3",
+              "ipv4_subnet": "10.203.0.0/30",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362
+            }
+          ]
         },
         {
-            "vrf": "MPLS_GOLD",
-            "rt_asn2_index": 303,
-            "nodes": [
-                {
-                    "router": "R1",
-                    "route-targets": [
-                        "65300:303"
-                    ],
-                    "srv6_locator": "GOLD",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_GOLD_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1003",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        }
-                    ]
-                },
-                {
-                    "router": "R7",
-                    "route-targets": [
-                        "65300:303"
-                    ],
-                    "srv6_locator": "GOLD",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_GOLD_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1003",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        }
-                    ]
-                },
-                {
-                    "router": "R9",
-                    "route-targets": [
-                        "65300:303"
-                    ],
-                    "srv6_locator": "GOLD",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_GOLD_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1003",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        }
-                    ]
-                }
-            ]
+          "router": "R7",
+          "route-targets": [
+            "65300:301"
+          ],
+          "srv6_locator": "IGP_DEFAULT",
+          "redistribute_connected": true,
+          "redistribute_static": true,
+          "links": [
+            {
+              "name": "VRF_DEFAULT_loopback",
+              "interface_type": "Loopback",
+              "interface_id": "1001",
+              "ipv4_subnet": "10.204.0.1/32",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362
+            },
+            {
+              "name": "SDWAN_Kanata",
+              "interface_type": "GigabitEthernet",
+              "interface_id": "0/0/0/3",
+              "ipv4_subnet": "10.203.0.4/30",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65025
+            }
+          ]
         },
         {
-            "vrf": "SECURE",
-            "rt_asn2_index": 304,
-            "nodes": [
-                {
-                    "router": "R14",
-                    "route-targets": [
-                        "65300:304"
-                    ],
-                    "srv6_locator": "SECURE",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_SECURE_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1004",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        }
-                    ]
-                },
-                {
-                    "router": "R15",
-                    "route-targets": [
-                        "65300:304"
-                    ],
-                    "srv6_locator": "SECURE",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_SECURE_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1004",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        }
-                    ]
-                },
-                {
-                    "router": "R9",
-                    "route-targets": [
-                        "65300:304"
-                    ],
-                    "srv6_locator": "SECURE",
-                    "redistribute_connected": true,
-                    "redistribute_static": true,
-                    "links": [
-                        {
-                            "name": "VRF_SECURE_loopback",
-                            "interface_type": "Loopback",
-                            "interface_id": "1004",
-                            "mtu": 1514,
-                            "cdp": true,
-                            "lldp": true,
-                            "shutdown": "false",
-                            "remote_as": 65362
-                        }
-                    ]
-                }
-            ]
+          "router": "R9",
+          "route-targets": [
+            "65300:301"
+          ],
+          "srv6_locator": "IGP_DEFAULT",
+          "redistribute_connected": true,
+          "redistribute_static": true,
+          "links": [
+            {
+              "name": "VRF_DEFAULT_loopback",
+              "interface_type": "Loopback",
+              "interface_id": "1001",
+              "ipv4_subnet": "10.204.0.2/32",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362
+            },
+            {
+              "name": "External_Router",
+              "interface_type": "GigabitEthernet",
+              "interface_id": "0/0/0/5",
+              "subinterface_id": 515,
+              "ipv4_subnet": "10.203.0.8/30",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65001
+            }
+          ]
         }
-    ]
+      ]
+    },
+    {
+      "vrf": "MPLS_GOLD",
+      "rt_asn2_index": 303,
+      "nodes": [
+        {
+          "router": "R1",
+          "route-targets": [
+            "65300:303"
+          ],
+          "srv6_locator": "GOLD",
+          "redistribute_connected": true,
+          "redistribute_static": true,
+          "links": [
+            {
+              "name": "VRF_GOLD_loopback",
+              "interface_type": "Loopback",
+              "interface_id": "1003",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362,
+              "ipv4_subnet": "10.204.0.3/32"
+            }
+          ]
+        },
+        {
+          "router": "R7",
+          "route-targets": [
+            "65300:303"
+          ],
+          "srv6_locator": "GOLD",
+          "redistribute_connected": true,
+          "redistribute_static": true,
+          "links": [
+            {
+              "name": "VRF_GOLD_loopback",
+              "interface_type": "Loopback",
+              "interface_id": "1003",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362,
+              "ipv4_subnet": "10.204.0.4/32"
+            }
+          ]
+        },
+        {
+          "router": "R9",
+          "route-targets": [
+            "65300:303"
+          ],
+          "srv6_locator": "GOLD",
+          "redistribute_connected": true,
+          "redistribute_static": true,
+          "links": [
+            {
+              "name": "VRF_GOLD_loopback",
+              "interface_type": "Loopback",
+              "interface_id": "1003",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362,
+              "ipv4_subnet": "10.204.0.5/32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vrf": "SECURE",
+      "rt_asn2_index": 304,
+      "nodes": [
+        {
+          "router": "R14",
+          "route-targets": [
+            "65300:304"
+          ],
+          "srv6_locator": "SECURE",
+          "redistribute_connected": true,
+          "redistribute_static": true,
+          "links": [
+            {
+              "name": "VRF_SECURE_loopback",
+              "interface_type": "Loopback",
+              "interface_id": "1004",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362,
+              "ipv4_subnet": "10.204.0.6/32"
+            },
+            {
+              "name": "SDWAN_Toronto",
+              "interface_type": "GigabitEthernet",
+              "interface_id": "4",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362,
+              "ipv4_subnet": "10.203.0.12/30"
+            }
+          ]
+        },
+        {
+          "router": "R15",
+          "route-targets": [
+            "65300:304"
+          ],
+          "srv6_locator": "SECURE",
+          "redistribute_connected": true,
+          "redistribute_static": true,
+          "links": [
+            {
+              "name": "VRF_SECURE_loopback",
+              "interface_type": "Loopback",
+              "interface_id": "1004",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362,
+              "ipv4_subnet": "10.204.0.7/32"
+            },
+            {
+              "name": "SDWAN_Toronto",
+              "interface_type": "GigabitEthernet",
+              "interface_id": "4",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362,
+              "ipv4_subnet": "10.203.0.16/30"
+            }
+          ]
+        },
+        {
+          "router": "R9",
+          "route-targets": [
+            "65300:304"
+          ],
+          "srv6_locator": "SECURE",
+          "redistribute_connected": true,
+          "redistribute_static": true,
+          "links": [
+            {
+              "name": "VRF_SECURE_loopback",
+              "interface_type": "Loopback",
+              "interface_id": "1004",
+              "mtu": 1514,
+              "cdp": true,
+              "lldp": true,
+              "shutdown": "false",
+              "remote_as": 65362,
+              "ipv4_subnet": "10.204.0.8/32"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
